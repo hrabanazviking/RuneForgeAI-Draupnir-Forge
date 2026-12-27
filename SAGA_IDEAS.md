@@ -1,0 +1,125 @@
+# Sága Research Ideas
+
+**Sága | RuneForgeAI Research Skald**
+
+Cumulative dated proposals for this repository alone. These are research suggestions, not implemented changes or executed tests. A short or empty list reflects the evidence available in that day's review.
+
+## 2026-12-16
+
+Source revision: Head `fe6f3f40`; scope: README concept only.
+
+1. The cycle: publish a machine-readable stage and dependency contract; check a cyclic example is rejected by the draft validator.
+2. The cycle: specify expected result and failure mode per stage; compare one pass and one intentional stop in an example trace.
+
+## 2026-12-17
+
+Source revision: Not recorded in the original report.
+
+1. README.md The cycle: Specify the minimal input/output handoff for Planner, Forge Worker and Verifier; validate a miniature project packet through each stage.
+2. README.md Inside the Forge: Differentiate Auditor, Tester and Verifier acceptance responsibilities in a table; verify one failing result has exactly one accountable closer.
+3. README.md Heimdallr: Define what counts as an unresolved checkpoint versus a rejected plan in the concept; walk an interrupted simulated cycle to ensure unambiguous resumption.
+
+## 2026-12-18
+
+Source revision: Not recorded in the original report.
+
+1. README.md Black-Box by Default: Give black-box and glass-box outputs a paired toy example whose results agree; verify switching view does not change the approval record.
+2. README.md The cycle: Define how a rejected job becomes a revised work item without erasing the previous outcome; trace a two-pass example through the docs.
+3. .gitignore: Create a small path fixture distinguishing shareable forge templates from representative local runtime products; check template paths stay visible to Git.
+
+## 2026-12-19
+
+Source revision: Default branch `main` at [`fe6f3f4030ff`](https://github.com/hrabanazviking/RuneForgeAI-Draupnir-Forge/tree/fe6f3f4030ffcdd931e2bb27592403d050eacbcc); active.
+
+1. Context Compiler: specify an input/output example plus omissions, then walk through a case where one optional source is unavailable.
+2. Roadmap Compiler: document a cycle-report example with a minimal conflicting dependency set; check the proposed planner contract against the example.
+3. Verification Before Completion: add an evidence state for an interrupted check, with an example status page.
+4. Self-Repair: clarify who chooses to stop a retry and demonstrate the operator handoff with an inert scenario.
+5. Thin Vertical Slices: add a scope-size rubric with one oversized and one viable task to calibrate issue triage.
+
+## 2026-12-20
+
+Source revision: Default branch `main` at [`fe6f3f4030ff`](https://github.com/hrabanazviking/RuneForgeAI-Draupnir-Forge/tree/fe6f3f4030ffcdd931e2bb27592403d050eacbcc); active.
+
+1. README.md, The cycle: provide a toy branch with two alternative artifacts and record the rejected branch as a decision rather than deleting it; validate that the final history shows both the rationale and the surviving artifact.
+2. README.md, Skald: distinguish narrative summaries from artifact evidence in an example status update; check that a reader can recover the verification result without relying on the summary's wording.
+3. README.md, Inside the Forge: include an example where an apparently reusable prior artifact has a changed dependency and needs a fresh check; verify a reviewer can identify the invalidation trigger.
+
+## 2026-12-21
+
+Source revision: Default branch `main` at [`fe6f3f4030ff`](https://github.com/hrabanazviking/RuneForgeAI-Draupnir-Forge/tree/fe6f3f4030ffcdd931e2bb27592403d050eacbcc); active.
+
+1. In README.md’s recursive workflow, introduce an interface-change receipt that lists dependent slices and the new contract revision before permitting downstream work; dry-run a miniature two-consumer change.
+2. In README.md’s glass-box-on-demand description, design an evidence view that fetches only the selected decision and its parents; validate the mock view on a three-level task tree.
+3. In README.md’s human-defined invariants, require a contradictory scope example and show how the planner returns a question instead of silently selecting one invariant; review against an invented spec.
+
+## 2026-12-22
+
+Source revision: Default branch `main` at [`fe6f3f4030ff`](https://github.com/hrabanazviking/RuneForgeAI-Draupnir-Forge/tree/fe6f3f4030ffcdd931e2bb27592403d050eacbcc); active.
+
+1. In README.md's Discovery and Document phases, distinguish a durable negative discovery from an unsearched area, so repeated discovery does not spend time rechecking a known absence; verify a fictional repository with one absent adapter and one uninspected adapter.
+2. For README.md's Black-box mode progress display, define a progress denominator that can explicitly expand when discovery adds work rather than misreporting completed work as lost; test a toy graph expanding from three to four nodes.
+3. In README.md's Scribe role, propose a schema-level artifact classification for evidence produced by a test versus evidence obtained by reading documentation; check a miniature report containing both.
+4. For the Repeat phase in README.md, define an explicit completed-but-deferred follow-up state independent of current success; model an accepted patch with a genuinely optional cleanup.
+
+## 2026-12-23
+
+Source revision: Default branch `main` at [`fe6f3f4030ff`](https://github.com/hrabanazviking/RuneForgeAI-Draupnir-Forge/tree/fe6f3f4030ffcdd931e2bb27592403d050eacbcc); active.
+
+1. Add an architecture-phase example where an external interface revision invalidates only one dependent work unit, demonstrating a selective re-grounding plan instead of rebuilding independent units.
+2. In README.md's review and verification cycle, distinguish a passing regression fixture from reviewed acceptance criteria at the release boundary; use a toy change with passing tests but an unfulfilled criterion.
+3. Add a constraints-stage schema example with explicit unit and measurement method for a nonfunctional goal, so the Build phase cannot interpret a throughput claim as latency; compare two mock result reports.
+4. For the document-guided workflow in README.md, include a durable record of superseded work-unit identifiers when a plan is split or merged; verify a synthetic audit trail can resolve both historical and current identifiers.
+
+## 2026-12-24
+
+Source revision: Default branch `main` at [`fe6f3f4030ff`](https://github.com/hrabanazviking/RuneForgeAI-Draupnir-Forge/tree/fe6f3f4030ffcdd931e2bb27592403d050eacbcc); active.
+
+1. In cmd_status distinguish an unreadable roadmap from an actually empty task graph, retaining a useful progress view but showing degraded evidence status; use absent, corrupt and valid empty JSON fixtures.
+2. In _extract_tasks return a structured invalid-shape diagnostic when a recognized collection field is present but not a list, instead of silently falling through to a different legacy field; test two competing field shapes.
+3. In _task_id_of preserve the difference between an explicit numeric zero legacy identifier and a missing identifier if zero is supported, or reject it clearly if not; compare zero, null and ordinary mock IDs.
+4. In _depends_of validate dependency container types and elements rather than treating arbitrary iterables as dependency names, ensuring correct rendering for a malformed object; compare list, string legacy representation and mapping.
+5. In cmd_events replace unbounded accumulation with a bounded tail deque for positive limits, preserving filter semantics and reducing memory for long event logs; compare output against a reference list over an artificial large event stream.
+6. In cmd_events track rows with unorderable event timestamps and sequence numbers separately from corrupt JSON, distinguishing partially comparable evidence from missing logs; test filtered records with known, absent and malformed time evidence.
+7. In cmd_init atomically publish the initial project state rather than writing directly to the final path, preserving clear recovery behavior after partial initialization; fault-inject an interrupted temporary write in a disposable tree.
+8. In _cmd_roadmap_validate cover graph construction failures within the controlled validation diagnostic contract, ensuring malformed roadmap files do not fall into a generic main error; exercise a corrupt temporary graph and an invalid edge list.
+
+## 2026-12-25
+
+Source revision: Default branch `main` at [`fe6f3f4030ff`](https://github.com/hrabanazviking/RuneForgeAI-Draupnir-Forge/tree/fe6f3f4030ffcdd931e2bb27592403d050eacbcc); active.
+
+1. In cmd_init distinguish successfully created initial state from a pre-existing project in the output, so idempotent initialization is not mistaken for a reset; test repeated initialization on a temporary tree.
+2. In _configure_logging use mutually exclusive parser arguments for quiet and verbose, or document explicit precedence independent of the fallback logger, avoiding divergent behavior depending on optional imports; check conflicting flags.
+3. In cmd_events validate a negative limit at parse time rather than interpreting it as an empty tail, so operator mistakes have a consistent usage result; compare negative, zero and positive values.
+4. In _parse_iso_ts provide a nonlocale-dependent display normalization for UTC timestamps while retaining the raw stored value for inspection; compare timestamps that represent the same instant with different offsets.
+5. In cmd_metrics separate ledger-read mode from run-budget construction through an explicit read-only interface, so viewing metrics never depends on artificial enormous capacity settings; verify a synthetic budget record before and after rendering.
+6. In build_parser derive subcommand help labels from handler capability metadata rather than permanently assigning the same historical slice label to every command; snapshot help for a read-only implemented command and a stub.
+7. In main normalize expected operational exception handling to a documented exit-code family shared by handlers, preserving distinct argument and runtime outcomes; inject a benign unavailable-artifact error and compare it with parse rejection.
+
+## 2026-12-26
+
+Source revision: Default branch `main` at [`fe6f3f4030ff`](https://github.com/hrabanazviking/RuneForgeAI-Draupnir-Forge/tree/fe6f3f4030ffcdd931e2bb27592403d050eacbcc); active.
+
+1. In Checkpointer._normalize distinguish missing executor status from confirmed zero exit status, ensuring malformed adapters never grant false completion; test mock results with complete and omitted status fields.
+2. In Checkpointer.checkpoint treat a failed status query separately from an empty clean-tree result, improving honest outcome reporting; test a fake command runner returning a nonzero status query.
+3. In Checkpointer.checkpoint verify the final revision read before claiming a new checkpoint and return a typed unavailable readback when needed; use a fake runner whose commit succeeds but revision query fails.
+4. In Checkpointer.resume separate consuming a marker from acknowledging the restored state, allowing recovery if a caller fails before applying the snapshot; verify a simulated interruption between reading and acknowledgment, with no real repository reset.
+5. In DecisionLedger.record propagate a typed failed-persistence result rather than logging completion after an unsuccessful append, preventing the caller from trusting an unrecorded decision; test an injected ordinary write failure.
+6. In DecisionLedger.record compare the full normalized decision evidence and reason when identifying retries, distinguishing a repeated heading with changed supporting data from a duplicate; test two mock entries with identical labels but different reasoning.
+7. In _parse_entries preserve multiline field boundaries in a structured representation instead of folding all continuation lines into spaces, enabling exact inspection of explanations; check round-tripping a synthetic multi-paragraph decision.
+8. In DecisionLedger.entries distinguish a missing ledger from an unreadable present ledger, allowing contradiction review to report its incomplete basis rather than returning an apparently clean history; check a fake missing and unreadable file.
+
+## 2026-12-27
+
+Source revision: Default branch `main` at [`fe6f3f4030ff`](https://github.com/hrabanazviking/RuneForgeAI-Draupnir-Forge/tree/fe6f3f4030ffcdd931e2bb27592403d050eacbcc); active.
+
+1. In roadmap.py TaskGraph._load handle valid non-object, non-list JSON roots as a typed malformed-roadmap result instead of calling get on an arbitrary scalar; check a temporary scalar JSON fixture.
+2. In TaskGraph._load expose a per-entry rejection tally and source revision so the CLI can distinguish a completely loaded graph from one with skipped malformed or duplicate tasks; check valid and partly invalid synthetic lists.
+3. In TaskGraph._save use a unique temporary sibling rather than a shared fixed filename, reducing collision risk during two ordinary writes; check fake independent writers without touching real repositories.
+4. In TaskGraph.critical_path add iterative topological calculation for acyclic graphs and a separate explicit cycle diagnostic, making long valid chains independent of recursion limitations; check a generated 1500-task synthetic chain.
+5. In TaskGraph.dependents build or maintain a reverse dependency index under the same mutation lifecycle, reducing full scans on repeated graph queries; compare with naive scans on a generated fixture.
+6. In metrics.py Metrics.compute calculate total_interventions from the already-read event snapshot rather than querying the ledger again, ensuring the numerator and denominator share one view; test a fake ledger changing between calls.
+7. In Metrics._events return an unavailable-read indicator rather than treating a failed ledger query as a measured empty history, so a dashboard can distinguish unknown from zero; check empty and failing mock ledger cases.
+8. In Metrics._task_lifecycles track task attempt or generation identity instead of combining first start with latest completion across retries, preserving attempt-level intervention attribution; check two attempts of a synthetic task.
+9. In Metrics.compute distinguish an incomplete timestamp span from an actually short observed interval when publishing an hourly rate, avoiding a raw count labeled as a rate; check one, two equal, and two separated timestamps.
+10. In metrics.py _task_key namespace fallback sequence identifiers separately from actual supplied IDs, preventing arbitrary actual task identifiers from merging with unassigned events; check a harmless mock record whose literal ID matches a fallback pattern.
