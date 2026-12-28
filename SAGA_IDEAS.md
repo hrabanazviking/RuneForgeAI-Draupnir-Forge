@@ -123,3 +123,22 @@ Source revision: Default branch `main` at [`fe6f3f4030ff`](https://github.com/hr
 8. In Metrics._task_lifecycles track task attempt or generation identity instead of combining first start with latest completion across retries, preserving attempt-level intervention attribution; check two attempts of a synthetic task.
 9. In Metrics.compute distinguish an incomplete timestamp span from an actually short observed interval when publishing an hourly rate, avoiding a raw count labeled as a rate; check one, two equal, and two separated timestamps.
 10. In metrics.py _task_key namespace fallback sequence identifiers separately from actual supplied IDs, preventing arbitrary actual task identifiers from merging with unassigned events; check a harmless mock record whose literal ID matches a fallback pattern.
+
+## 2026-12-28
+
+Default branch `main` at [`bd3c6d944280`](https://github.com/hrabanazviking/RuneForgeAI-Draupnir-Forge/tree/bd3c6d944280148925521cff7425196cfd19193f); active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Pinned source/document review; static, proposal only; cumulative SAGA_IDEAS.md checked.
+
+1. In src/draupnir_forge/budget.py _read_ledger distinguish a genuinely absent ledger from an unreadable/corrupt existing ledger; fail budget admission closed or require explicit reconciled recovery rather than treating existing uncertain charges as zero; test temporary malformed and missing fixtures.
+2. In _read_ledger validate persisted counters and cost as finite nonnegative values, refusing negative usage and NaN rather than granting extra capacity; test synthetic malformed JSON values and ordinary ledger.
+3. In Budget.__init__ validate finite max_cost_usd and explicit integer token caps (reject bool/fractional types), so NaN cannot disable the comparison gate; test malformed constructor values and valid zero budget.
+4. In load_model_prices reject nonfinite or negative per-token price records and label fallback source, avoiding invalid price arithmetic that underestimates consumption; test mixed valid and invalid local YAML and complete fallback.
+5. In Budget.charge enforce nonnegative integer token counts and finite computed cost before comparing budgets; test float, bool and valid counts using a fake price record.
+6. In Budget.charge stage prospective state and update in-memory counters only after _write_ledger_atomic succeeds, or mark uncertain state explicitly on write failure; inject a write exception and compare in-memory and persisted state.
+7. In Budget.record_task_complete and check_warning similarly avoid reporting an unpersisted mutation as complete, so retries after failure retain accurate count and warning state; inject failure for each path.
+8. In Budget.is_near_exhausted validate threshold finite and within [0,1] rather than silently allowing meaningless conditions; check negative, >1, nan and endpoints.
+9. In Budget.price_for return a defensive immutable snapshot rather than mutable internal pricing dictionary, preventing a caller accidentally changing future charge rates; mutate a returned synthetic price and check next calculation.
+10. In _write_ledger_atomic distinguish atomic replacement from power-loss durable persistence by adding or explicitly documenting file/parent sync policy; test safe temp cleanup on injected pre-replace failure without live billing.
+
+Limitations: No execution; no claims of demonstrated failures; fewer than 10 when not justified.
