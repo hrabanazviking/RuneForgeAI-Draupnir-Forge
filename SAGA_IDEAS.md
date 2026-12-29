@@ -142,3 +142,22 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Pinned source
 10. In _write_ledger_atomic distinguish atomic replacement from power-loss durable persistence by adding or explicitly documenting file/parent sync policy; test safe temp cleanup on injected pre-replace failure without live billing.
 
 Limitations: No execution; no claims of demonstrated failures; fewer than 10 when not justified.
+
+## 2026-12-29
+
+Default branch `main` at [`553d35003a62`](https://github.com/hrabanazviking/RuneForgeAI-Draupnir-Forge/tree/553d35003a62884269b12e74057ea834d013d859); active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Code: src/draupnir_forge/checkpoints.py; cumulative SAGA_IDEAS.md checked.
+
+1. In src/draupnir_forge/checkpoints.py Checkpointer._normalize reject missing or malformed exit status rather than coercing it to success, preserving honest command outcomes; check mock absent, invalid and success codes.
+2. In Checkpointer._is_git_repo distinguish unexpected probe failures from verified non-repository state, so a tooling outage is not reported as a quiet skip; test fake timeout and ordinary outside-repo response.
+3. In Checkpointer.checkpoint validate the status command return code before treating blank stdout as clean, avoiding an unexplained skipped checkpoint; check mocked unsuccessful command with empty output.
+4. In Checkpointer.checkpoint require selected task-owned path list or explicit reviewed full-tree mode instead of unconditional all-file staging, preserving unrelated operator work; use a disposable fixture with two independent edits.
+5. In Checkpointer.checkpoint check resolved HEAD command status and validate the returned commit identity before reporting completion; check fake commit then failed readback.
+6. In Checkpointer.rollback reject noninteger and Boolean counts before invoking the command and expose a preview of target identity; test invalid count and a mock approved rollback without touching a real repository.
+7. In Checkpointer.pause use unique private temporary file ownership and serialization for two overlapping pauses, preventing shared temporary path conflicts; check injected concurrent fake writes.
+8. In Checkpointer.resume validate pause marker JSON as a mapping with required fields before unlinking, keeping malformed recovery evidence available; test a list root and a valid marker.
+9. In Checkpointer.pause and resume define a single active pause generation and conflict behavior for stale resume attempts, preventing an operator's newer pause from being removed by an old request; test a mocked sequence.
+10. In Checkpointer.resume split record loading from confirmed removal so caller can restore or validate the memory snapshot before discarding recovery marker; test a failed restoration and successful acknowledgement.
+
+Limitations: Static proposal-only inspection; no code executed, fewer than ten where warranted.
