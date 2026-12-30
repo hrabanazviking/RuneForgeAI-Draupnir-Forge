@@ -161,3 +161,44 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Code: src/dra
 10. In Checkpointer.resume split record loading from confirmed removal so caller can restore or validate the memory snapshot before discarding recovery marker; test a failed restoration and successful acknowledgement.
 
 Limitations: Static proposal-only inspection; no code executed, fewer than ten where warranted.
+
+
+## 2026-12-30
+
+Default branch `main` at [`2a674d096476`](https://github.com/hrabanazviking/RuneForgeAI-Draupnir-Forge/tree/2a674d09647615822ea3122efacaf96d7c703b19); public, active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Static sample: src/draupnir_forge/drift.py, src/draupnir_forge/reground.py; cumulative SAGA_IDEAS.md reviewed; no execution.
+
+1. **src/draupnir_forge/drift.py _load_architecture** — Distinguish absent, malformed and inaccessible baseline in structured scan result.
+   - Payoff: Prevent skipped comparison from appearing drift-free.
+   - Check: Test missing and malformed JSON.
+2. **src/draupnir_forge/drift.py baseline_age_days** — Inject clock and classify future baseline timestamp separately.
+   - Payoff: Avoid silently fresh result after clock skew.
+   - Check: Check synthetic future timestamp and ordinary recent baseline.
+3. **src/draupnir_forge/drift.py is_baseline_stale** — Validate max_days as finite nonnegative value and report invalid configuration.
+   - Payoff: Prevent meaningless threshold decisions.
+   - Check: Test NaN, negative and ordinary thresholds.
+4. **src/draupnir_forge/drift.py _live_top_dirs** — Track incomplete directory enumeration and suppress missing-domain verdict when scan partial.
+   - Payoff: Avoid false drift due to unavailable directory.
+   - Check: Mock permission-denied subtree.
+5. **src/draupnir_forge/drift.py scan_public_api** — Respect explicit literal __all__ as additional interface signal while marking dynamic declarations uncertain.
+   - Payoff: Reduce name-only false positives.
+   - Check: Compare module with explicit export list and no list.
+6. **src/draupnir_forge/drift.py scan_public_api** — Preserve parse failure per module instead of treating omitted module as deleted interface.
+   - Payoff: Avoid false removal during edit.
+   - Check: Fixture temporarily syntactically invalid module.
+7. **src/draupnir_forge/drift.py _domain_of_file** — Compare path components rather than raw prefix for domain assignment.
+   - Payoff: Avoid assigning sibling directory by shared prefix.
+   - Check: Fixture src/foo versus src/foobar.
+8. **src/draupnir_forge/reground.py _referenced_files** — Normalize relative path separators while preserving original reference in report.
+   - Payoff: Make reference checks portable.
+   - Check: Test forward and backward separator variants.
+9. **src/draupnir_forge/reground.py _validate_task** — Use distinguishable missing and inaccessible states with explicit reason.
+   - Payoff: Avoid stale task verdict on transient filesystem errors.
+   - Check: Mock absent and unreadable target.
+10. **src/draupnir_forge/reground.py reground** — Report each phase as succeeded, unavailable or failed instead of inference from empty results.
+   - Payoff: Keep dry-run plan honest.
+   - Check: Inject failed chart scan and verify no edits or misleading no-drift outcome.
+
+Coverage note: Ten proposals from sampled source, not exhaustive; no runtime proof.
+
