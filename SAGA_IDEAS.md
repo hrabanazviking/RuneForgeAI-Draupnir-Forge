@@ -202,3 +202,31 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Static sample
 
 Coverage note: Ten proposals from sampled source, not exhaustive; no runtime proof.
 
+
+
+## 2026-12-31
+
+Default branch `main` at [`0eb2589d3341`](https://github.com/hrabanazviking/RuneForgeAI-Draupnir-Forge/tree/0eb2589d3341e599324752de8bd27934d2bf4111); public, active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: bounded pinned-source sample and cumulative idea-ledger comparison. No execution.
+
+1. **src/draupnir_forge/events.py ForgeEvent.from_dict** — Validate positive monotonic sequence and causal reference relationship as separate constraints from primitive type.
+   - Payoff: Improves ledger integrity reporting.
+   - Check: Fixture zero, negative and valid preceding parent.
+2. **src/draupnir_forge/events.py EventLog._scan** — Track duplicate sequence identities in the integrity summary without renumbering historical entries.
+   - Payoff: Distinguishes corrupt rows from inconsistent event history.
+   - Check: Use disposable JSONL with duplicate IDs and valid increasing IDs.
+3. **src/draupnir_forge/events.py EventLog._check_payload_serializable** — Reject nonfinite JSON number values when strict interoperable event records are required.
+   - Payoff: Prevents non-standard payloads across readers.
+   - Check: Use NaN and a finite neutral value in synthetic events.
+4. **src/draupnir_forge/memory.py ProjectMemory.ensure_skeleton** — Use exclusive create for initial skeleton documents to preserve never-overwrite promise across concurrent initialization.
+   - Payoff: Prevents competing starts from replacing initial content.
+   - Check: Mock two creators with different synthetic content.
+5. **src/draupnir_forge/memory.py ProjectMemory.snapshot** — Expose a bounded artifact summary with per-zone total bytes and omitted count when context budget is exceeded.
+   - Payoff: Prevents arbitrary evidence accumulation exhausting context.
+   - Check: Fixture many small evidence files and a fixed byte budget.
+6. **src/draupnir_forge/memory.py ProjectMemory._load_skeleton_data** — Validate nonempty canonical list, unique names and expected project-state document before accepting the external skeleton.
+   - Payoff: Makes fallback decision explicit for incomplete configuration.
+   - Check: Use duplicate, empty and complete synthetic declarations.
+
+Coverage note: 6 qualifying public proposals; bounded sample, no code changes or tests executed.
