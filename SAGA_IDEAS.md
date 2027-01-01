@@ -230,3 +230,43 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: bounded pinne
    - Check: Use duplicate, empty and complete synthetic declarations.
 
 Coverage note: 6 qualifying public proposals; bounded sample, no code changes or tests executed.
+
+
+## 2027-01-01
+
+Default branch `main` at [`d44cfa619d6c`](https://github.com/hrabanazviking/RuneForgeAI-Draupnir-Forge/tree/d44cfa619d6c5e37f1c87e48d9e5fbab69c6167b); public, active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: bounded pinned-source sample and cumulative idea-ledger comparison. No execution.
+
+1. **src/draupnir_forge/checkpoints.py pause** — Coherent capture revision: Record repository HEAD and memory snapshot cut; flag changed cut before accepting marker.
+   - Payoff: Snapshot describes one reproducible state.
+   - Check: Mock memory revision changing mid-capture..
+2. **src/draupnir_forge/checkpoints.py _run** — Timeout parity: Map subprocess timeout and injected tool timeout to same explicit outcome.
+   - Payoff: Callers handle backend errors consistently.
+   - Check: Mock both backend delays..
+3. **src/draupnir_forge/checkpoints.py pause** — Durable publication receipt: Flush and fsync marker data with an explicit directory durability status before reporting success.
+   - Payoff: Atomic visibility does not masquerade as durable recovery.
+   - Check: Mock file flush error..
+4. **src/draupnir_forge/events.py ForgeEvent.to_dict** — Detached payload: Freeze or copy nested payload for returned event and serialized record.
+   - Payoff: A caller can't mutate observed historical event in memory.
+   - Check: Mutate original mapping after mock emit..
+5. **src/draupnir_forge/events.py EventLog.emit** — Uncertain append status: On failed flush identify append outcome as uncertain and require re-read before assigning another sequence.
+   - Payoff: Preserve ledger consistency under IO errors.
+   - Check: Fake fsync failure after write..
+6. **src/draupnir_forge/events.py EventLog.query** — Bounded recent lookup: Use a bounded deque for positive limit to avoid accumulating entire matches.
+   - Payoff: Recent history remains lightweight.
+   - Check: Fixture many records, limit=3..
+7. **src/draupnir_forge/events.py verify_integrity** — Compact missing ranges: Return missing sequence intervals and count under explicit cap.
+   - Payoff: Large artificial gap doesn't require enormous list.
+   - Check: Synthetic widely separated valid IDs..
+8. **src/draupnir_forge/events.py EventLog.query** — Per-call corrupt counts: Expose query-local diagnostic separately from lifetime scan count.
+   - Payoff: Repeated read doesn't overstate unique corrupt rows.
+   - Check: Query identical corrupt fixture twice..
+9. **src/draupnir_forge/events.py ForgeEvent.from_dict** — Timestamp parsing: Validate ISO UTC timestamp separately from string shape.
+   - Payoff: Temporal queries can rely on parsed time.
+   - Check: Mock malformed and offset-aware timestamps..
+10. **src/draupnir_forge/events.py EventLog.__init__** — Payload budget validation: Require positive integer payload cap with explicit configuration diagnostic.
+   - Payoff: Known semantics for disabled/invalid caps.
+   - Check: Mock negative, bool and positive sizes..
+
+Coverage note: 10 qualifying public proposals; bounded sample, no code changes or tests executed.
