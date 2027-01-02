@@ -556,7 +556,10 @@ class Orchestrator:
 
     def _handle_implementing(self, goal: str) -> Optional[Dict[str, Any]]:
         task = self._current_task
-        result = self._run_role("forge_worker", task)
+        try:
+            result = self._run_role("forge_worker", task)
+        finally:
+            self._artifacts.pop("patch", None)
         if not result.ok:
             return self._handle_failure(result, "IMPLEMENTING")
         self._machine.go("REVIEWING")

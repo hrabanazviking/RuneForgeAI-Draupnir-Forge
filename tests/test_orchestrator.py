@@ -82,14 +82,14 @@ def one_task_planner(ctx: RoleContext, n: int) -> RoleResult:
     return ok("planner: roadmap of 1 task", tasks=tasks)
 
 
-def happy_registry(planner_behavior=two_task_planner) -> RoleRegistry:
+def happy_registry(planner_behavior=two_task_planner, worker_behavior=None) -> RoleRegistry:
     """Fresh registry where every role succeeds."""
     reg = RoleRegistry()
     for name in ("cartographer", "skald", "architect", "auditor",
                  "tester", "verifier", "scribe"):
         reg.register(make_stub(name))
     reg.register(make_stub("planner", behavior=planner_behavior))
-    reg.register(make_stub("forge_worker"))
+    reg.register(make_stub("forge_worker", behavior=worker_behavior))
     return reg
 
 
@@ -128,6 +128,25 @@ class TestOrchestratorHappyPath(unittest.TestCase):
             # No human was bothered.
             self.assertFalse(
                 Path(project, ".mythis", "awaiting_human.md").exists())
+
+    def test_worker_patch_is_not_reused_by_the_next_task(self):
+        seen_patches = []
+
+        def planner(ctx, n):
+            result = two_task_planner(ctx, n)
+            result.artifacts["patch"] = "synthetic first-task patch"
+            return result
+
+        def worker(ctx, n):
+            seen_patches.append(ctx.artifacts.get("patch"))
+            return ok()
+
+        reg = happy_registry(planner, worker)
+        with temp_project() as project:
+            result = Orchestrator(project, role_registry=reg).run("forge a widget")
+
+        self.assertEqual(result["status"], "complete")
+        self.assertEqual(seen_patches, ["synthetic first-task patch", None])
 
     def test_already_complete_returns_immediately(self):
         reg = happy_registry()
